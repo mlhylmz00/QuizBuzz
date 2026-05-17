@@ -1,0 +1,717 @@
+Analysis & Synthesis report for quizbuzz_pro_plus
+Thu May 14 17:07:16 2026
+Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. Analysis & Synthesis RAM Summary
+  9. Analysis & Synthesis DSP Block Usage Summary
+ 10. State Machine - |quizbuzz_top|sound_top:u_sound_top|state
+ 11. State Machine - |quizbuzz_top|font_uart:u_font_uart|rx_state
+ 12. State Machine - |quizbuzz_top|game_fsm:u_game_fsm|state
+ 13. Registers Removed During Synthesis
+ 14. General Register Statistics
+ 15. Inverted Register Statistics
+ 16. Registers Packed Into Inferred Megafunctions
+ 17. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 18. Source assignments for font_uart:u_font_uart|altsyncram:q_bram_rtl_0|altsyncram_u9n1:auto_generated
+ 19. Parameter Settings for Inferred Entity Instance: font_uart:u_font_uart|altsyncram:q_bram_rtl_0
+ 20. altsyncram Parameter Settings by Entity Instance
+ 21. Post-Synthesis Netlist Statistics for Top Partition
+ 22. Elapsed Time Per Partition
+ 23. Analysis & Synthesis Messages
+ 24. Analysis & Synthesis Suppressed Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2025  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++-----------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                      ;
++---------------------------------+-------------------------------------------------+
+; Analysis & Synthesis Status     ; Successful - Thu May 14 17:07:15 2026           ;
+; Quartus Prime Version           ; 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
+; Revision Name                   ; quizbuzz_pro_plus                               ;
+; Top-level Entity Name           ; quizbuzz_top                                    ;
+; Family                          ; Cyclone V                                       ;
+; Logic utilization (in ALMs)     ; N/A                                             ;
+; Total registers                 ; 423                                             ;
+; Total pins                      ; 42                                              ;
+; Total virtual pins              ; 0                                               ;
+; Total block memory bits         ; 57,344                                          ;
+; Total DSP Blocks                ; 1                                               ;
+; Total HSSI RX PCSs              ; 0                                               ;
+; Total HSSI PMA RX Deserializers ; 0                                               ;
+; Total HSSI TX PCSs              ; 0                                               ;
+; Total HSSI PMA TX Serializers   ; 0                                               ;
+; Total PLLs                      ; 0                                               ;
+; Total DLLs                      ; 0                                               ;
++---------------------------------+-------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                             ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                                          ; Setting            ; Default Value      ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                                          ; 5CSEMA5F31C6       ;                    ;
+; Top-level entity name                                                           ; quizbuzz_top       ; quizbuzz_pro_plus  ;
+; Family name                                                                     ; Cyclone V          ; Cyclone V          ;
+; Use smart compilation                                                           ; Off                ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation                ; On                 ; On                 ;
+; Enable compact report table                                                     ; Off                ; Off                ;
+; Restructure Multiplexers                                                        ; Auto               ; Auto               ;
+; MLAB Add Timing Constraints For Mixed-Port Feed-Through Mode Setting Don't Care ; Off                ; Off                ;
+; Create Debugging Nodes for IP Cores                                             ; Off                ; Off                ;
+; Preserve fewer node names                                                       ; On                 ; On                 ;
+; Intel FPGA IP Evaluation Mode                                                   ; Enable             ; Enable             ;
+; Verilog Version                                                                 ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                                    ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                                        ; Auto               ; Auto               ;
+; Safe State Machine                                                              ; Off                ; Off                ;
+; Extract Verilog State Machines                                                  ; On                 ; On                 ;
+; Extract VHDL State Machines                                                     ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                               ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                                      ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                                  ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                                         ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                                       ; On                 ; On                 ;
+; Parallel Synthesis                                                              ; On                 ; On                 ;
+; DSP Block Balancing                                                             ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                                              ; On                 ; On                 ;
+; Power-Up Don't Care                                                             ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                                    ; Off                ; Off                ;
+; Remove Duplicate Registers                                                      ; On                 ; On                 ;
+; Ignore CARRY Buffers                                                            ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                                          ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                                           ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                                       ; Off                ; Off                ;
+; Ignore LCELL Buffers                                                            ; Off                ; Off                ;
+; Ignore SOFT Buffers                                                             ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                                  ; Off                ; Off                ;
+; Optimization Technique                                                          ; Balanced           ; Balanced           ;
+; Carry Chain Length                                                              ; 70                 ; 70                 ;
+; Auto Carry Chains                                                               ; On                 ; On                 ;
+; Auto Open-Drain Pins                                                            ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                                           ; Off                ; Off                ;
+; Auto ROM Replacement                                                            ; On                 ; On                 ;
+; Auto RAM Replacement                                                            ; On                 ; On                 ;
+; Auto DSP Block Replacement                                                      ; On                 ; On                 ;
+; Auto Shift Register Replacement                                                 ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                                 ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                                   ; On                 ; On                 ;
+; Strict RAM Replacement                                                          ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                               ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                                          ; Off                ; Off                ;
+; Auto Resource Sharing                                                           ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                                   ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing                             ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                               ; Off                ; Off                ;
+; Timing-Driven Synthesis                                                         ; On                 ; On                 ;
+; Report Parameter Settings                                                       ; On                 ; On                 ;
+; Report Source Assignments                                                       ; On                 ; On                 ;
+; Report Connectivity Checks                                                      ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                                              ; Off                ; Off                ;
+; Synchronization Register Chain Length                                           ; 3                  ; 3                  ;
+; Power Optimization During Synthesis                                             ; Normal compilation ; Normal compilation ;
+; HDL message level                                                               ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                                 ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report                        ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report                              ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report                       ; 100                ; 100                ;
+; Clock MUX Protection                                                            ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                                     ; Off                ; Off                ;
+; Block Design Naming                                                             ; Auto               ; Auto               ;
+; SDC constraint protection                                                       ; Off                ; Off                ;
+; Synthesis Effort                                                                ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal                    ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                                            ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                                              ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                                     ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                                          ; On                 ; On                 ;
+; Automatic Parallel Synthesis                                                    ; On                 ; On                 ;
+; Partial Reconfiguration Bitstream ID                                            ; Off                ; Off                ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 12          ;
+; Maximum allowed            ; 12          ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 12          ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;   0.0%      ;
+;     Processor 3            ;   0.0%      ;
+;     Processor 4            ;   0.0%      ;
+;     Processor 5            ;   0.0%      ;
+;     Processor 6            ;   0.0%      ;
+;     Processors 7-12        ;   0.0%      ;
++----------------------------+-------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                     ;
++----------------------------------+-----------------+------------------------------+------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                                 ; Library ;
++----------------------------------+-----------------+------------------------------+------------------------------------------------------------------------------+---------+
+; btn_interface.sv                 ; yes             ; User SystemVerilog HDL File  ; C:/Users/Melih/Desktop/python/fpgaproj/btn_interface.sv                      ;         ;
+; game_fsm.sv                      ; yes             ; User SystemVerilog HDL File  ; C:/Users/Melih/Desktop/python/fpgaproj/game_fsm.sv                           ;         ;
+; font_uart.sv                     ; yes             ; User SystemVerilog HDL File  ; C:/Users/Melih/Desktop/python/fpgaproj/font_uart.sv                          ;         ;
+; vga_ctrl.sv                      ; yes             ; User SystemVerilog HDL File  ; C:/Users/Melih/Desktop/python/fpgaproj/vga_ctrl.sv                           ;         ;
+; sound_top.sv                     ; yes             ; User SystemVerilog HDL File  ; C:/Users/Melih/Desktop/python/fpgaproj/sound_top.sv                          ;         ;
+; quizbuzz_top.sv                  ; yes             ; User SystemVerilog HDL File  ; C:/Users/Melih/Desktop/python/fpgaproj/quizbuzz_top.sv                       ;         ;
+; altsyncram.tdf                   ; yes             ; Megafunction                 ; c:/altera_lite/25.1std/quartus/libraries/megafunctions/altsyncram.tdf        ;         ;
+; stratix_ram_block.inc            ; yes             ; Megafunction                 ; c:/altera_lite/25.1std/quartus/libraries/megafunctions/stratix_ram_block.inc ;         ;
+; lpm_mux.inc                      ; yes             ; Megafunction                 ; c:/altera_lite/25.1std/quartus/libraries/megafunctions/lpm_mux.inc           ;         ;
+; lpm_decode.inc                   ; yes             ; Megafunction                 ; c:/altera_lite/25.1std/quartus/libraries/megafunctions/lpm_decode.inc        ;         ;
+; aglobal251.inc                   ; yes             ; Megafunction                 ; c:/altera_lite/25.1std/quartus/libraries/megafunctions/aglobal251.inc        ;         ;
+; a_rdenreg.inc                    ; yes             ; Megafunction                 ; c:/altera_lite/25.1std/quartus/libraries/megafunctions/a_rdenreg.inc         ;         ;
+; altrom.inc                       ; yes             ; Megafunction                 ; c:/altera_lite/25.1std/quartus/libraries/megafunctions/altrom.inc            ;         ;
+; altram.inc                       ; yes             ; Megafunction                 ; c:/altera_lite/25.1std/quartus/libraries/megafunctions/altram.inc            ;         ;
+; altdpram.inc                     ; yes             ; Megafunction                 ; c:/altera_lite/25.1std/quartus/libraries/megafunctions/altdpram.inc          ;         ;
+; db/altsyncram_u9n1.tdf           ; yes             ; Auto-Generated Megafunction  ; C:/Users/Melih/Desktop/python/fpgaproj/db/altsyncram_u9n1.tdf                ;         ;
++----------------------------------+-----------------+------------------------------+------------------------------------------------------------------------------+---------+
+
+
++---------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary             ;
++---------------------------------------------+-----------+
+; Resource                                    ; Usage     ;
++---------------------------------------------+-----------+
+; Estimate of Logic utilization (ALMs needed) ; 1046      ;
+;                                             ;           ;
+; Combinational ALUT usage for logic          ; 1606      ;
+;     -- 7 input functions                    ; 31        ;
+;     -- 6 input functions                    ; 450       ;
+;     -- 5 input functions                    ; 255       ;
+;     -- 4 input functions                    ; 237       ;
+;     -- <=3 input functions                  ; 633       ;
+;                                             ;           ;
+; Dedicated logic registers                   ; 423       ;
+;                                             ;           ;
+; I/O pins                                    ; 42        ;
+; Total MLAB memory bits                      ; 0         ;
+; Total block memory bits                     ; 57344     ;
+;                                             ;           ;
+; Total DSP Blocks                            ; 1         ;
+;                                             ;           ;
+; Maximum fan-out node                        ; clk~input ;
+; Maximum fan-out                             ; 380       ;
+; Total fan-out                               ; 8368      ;
+; Average fan-out                             ; 3.95      ;
++---------------------------------------------+-----------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                              ;
++-------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+--------------------------------------------------------------------------------------------+-----------------+--------------+
+; Compilation Hierarchy Node                ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                        ; Entity Name     ; Library Name ;
++-------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+--------------------------------------------------------------------------------------------+-----------------+--------------+
+; |quizbuzz_top                             ; 1606 (26)           ; 423 (36)                  ; 57344             ; 1          ; 42   ; 0            ; |quizbuzz_top                                                                              ; quizbuzz_top    ; work         ;
+;    |btn_interface:u_btn_intf|             ; 119 (119)           ; 100 (100)                 ; 0                 ; 0          ; 0    ; 0            ; |quizbuzz_top|btn_interface:u_btn_intf                                                     ; btn_interface   ; work         ;
+;    |font_uart:u_font_uart|                ; 199 (199)           ; 54 (54)                   ; 57344             ; 0          ; 0    ; 0            ; |quizbuzz_top|font_uart:u_font_uart                                                        ; font_uart       ; work         ;
+;       |altsyncram:q_bram_rtl_0|           ; 0 (0)               ; 0 (0)                     ; 57344             ; 0          ; 0    ; 0            ; |quizbuzz_top|font_uart:u_font_uart|altsyncram:q_bram_rtl_0                                ; altsyncram      ; work         ;
+;          |altsyncram_u9n1:auto_generated| ; 0 (0)               ; 0 (0)                     ; 57344             ; 0          ; 0    ; 0            ; |quizbuzz_top|font_uart:u_font_uart|altsyncram:q_bram_rtl_0|altsyncram_u9n1:auto_generated ; altsyncram_u9n1 ; work         ;
+;    |game_fsm:u_game_fsm|                  ; 263 (263)           ; 114 (114)                 ; 0                 ; 0          ; 0    ; 0            ; |quizbuzz_top|game_fsm:u_game_fsm                                                          ; game_fsm        ; work         ;
+;    |sound_top:u_sound_top|                ; 164 (164)           ; 68 (68)                   ; 0                 ; 0          ; 0    ; 0            ; |quizbuzz_top|sound_top:u_sound_top                                                        ; sound_top       ; work         ;
+;    |vga_ctrl:u_vga_ctrl|                  ; 835 (835)           ; 51 (51)                   ; 0                 ; 1          ; 0    ; 0            ; |quizbuzz_top|vga_ctrl:u_vga_ctrl                                                          ; vga_ctrl        ; work         ;
++-------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+--------------------------------------------------------------------------------------------+-----------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis RAM Summary                                                                                                                                                             ;
++-----------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+-------+------+
+; Name                                                                                    ; Type ; Mode             ; Port A Depth ; Port A Width ; Port B Depth ; Port B Width ; Size  ; MIF  ;
++-----------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+-------+------+
+; font_uart:u_font_uart|altsyncram:q_bram_rtl_0|altsyncram_u9n1:auto_generated|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 8192         ; 7            ; 8192         ; 7            ; 57344 ; None ;
++-----------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+-------+------+
+
+
++-----------------------------------------------+
+; Analysis & Synthesis DSP Block Usage Summary  ;
++---------------------------------+-------------+
+; Statistic                       ; Number Used ;
++---------------------------------+-------------+
+; Independent 9x9                 ; 1           ;
+; Total number of DSP blocks      ; 1           ;
+;                                 ;             ;
+; Fixed Point Unsigned Multiplier ; 1           ;
++---------------------------------+-------------+
+
+
+Encoding Type:  One-Hot
++---------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |quizbuzz_top|sound_top:u_sound_top|state                                                                             ;
++---------------------+---------------------+--------------------+-------------------+-----------------+-------------------+------------+
+; Name                ; state.SEQ_BTN_PRESS ; state.SEQ_GAMEOVER ; state.SEQ_TIMEOUT ; state.SEQ_WRONG ; state.SEQ_CORRECT ; state.IDLE ;
++---------------------+---------------------+--------------------+-------------------+-----------------+-------------------+------------+
+; state.IDLE          ; 0                   ; 0                  ; 0                 ; 0               ; 0                 ; 0          ;
+; state.SEQ_CORRECT   ; 0                   ; 0                  ; 0                 ; 0               ; 1                 ; 1          ;
+; state.SEQ_WRONG     ; 0                   ; 0                  ; 0                 ; 1               ; 0                 ; 1          ;
+; state.SEQ_TIMEOUT   ; 0                   ; 0                  ; 1                 ; 0               ; 0                 ; 1          ;
+; state.SEQ_GAMEOVER  ; 0                   ; 1                  ; 0                 ; 0               ; 0                 ; 1          ;
+; state.SEQ_BTN_PRESS ; 1                   ; 0                  ; 0                 ; 0               ; 0                 ; 1          ;
++---------------------+---------------------+--------------------+-------------------+-----------------+-------------------+------------+
+
+
+Encoding Type:  One-Hot
++------------------------------------------------------------------------------------------------+
+; State Machine - |quizbuzz_top|font_uart:u_font_uart|rx_state                                   ;
++-------------------+------------------+------------------+-------------------+------------------+
+; Name              ; rx_state.RX_STOP ; rx_state.RX_DATA ; rx_state.RX_START ; rx_state.RX_IDLE ;
++-------------------+------------------+------------------+-------------------+------------------+
+; rx_state.RX_IDLE  ; 0                ; 0                ; 0                 ; 0                ;
+; rx_state.RX_START ; 0                ; 0                ; 1                 ; 1                ;
+; rx_state.RX_DATA  ; 0                ; 1                ; 0                 ; 1                ;
+; rx_state.RX_STOP  ; 1                ; 0                ; 0                 ; 1                ;
++-------------------+------------------+------------------+-------------------+------------------+
+
+
+Encoding Type:  One-Hot
++----------------------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |quizbuzz_top|game_fsm:u_game_fsm|state                                                                                            ;
++--------------------+-----------------+------------+--------------------+--------------+-----------------+--------------+--------------+------------+
+; Name               ; state.GAME_OVER ; state.NEXT ; state.SCORE_UPDATE ; state.ANSWER ; state.BUZZ_WAIT ; state.SHOW_Q ; state.LOAD_Q ; state.IDLE ;
++--------------------+-----------------+------------+--------------------+--------------+-----------------+--------------+--------------+------------+
+; state.IDLE         ; 0               ; 0          ; 0                  ; 0            ; 0               ; 0            ; 0            ; 0          ;
+; state.LOAD_Q       ; 0               ; 0          ; 0                  ; 0            ; 0               ; 0            ; 1            ; 1          ;
+; state.SHOW_Q       ; 0               ; 0          ; 0                  ; 0            ; 0               ; 1            ; 0            ; 1          ;
+; state.BUZZ_WAIT    ; 0               ; 0          ; 0                  ; 0            ; 1               ; 0            ; 0            ; 1          ;
+; state.ANSWER       ; 0               ; 0          ; 0                  ; 1            ; 0               ; 0            ; 0            ; 1          ;
+; state.SCORE_UPDATE ; 0               ; 0          ; 1                  ; 0            ; 0               ; 0            ; 0            ; 1          ;
+; state.NEXT         ; 0               ; 1          ; 0                  ; 0            ; 0               ; 0            ; 0            ; 1          ;
+; state.GAME_OVER    ; 1               ; 0          ; 0                  ; 0            ; 0               ; 0            ; 0            ; 1          ;
++--------------------+-----------------+------------+--------------------+--------------+-----------------+--------------+--------------+------------+
+
+
++-----------------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                                  ;
++----------------------------------------------+------------------------------------------------------+
+; Register name                                ; Reason for Removal                                   ;
++----------------------------------------------+------------------------------------------------------+
+; sound_top:u_sound_top|current_period[15..18] ; Merged with sound_top:u_sound_top|current_period[19] ;
+; sound_top:u_sound_top|current_period[3]      ; Merged with sound_top:u_sound_top|current_period[13] ;
+; sound_top:u_sound_top|current_period[1]      ; Merged with sound_top:u_sound_top|current_period[0]  ;
+; sound_top:u_sound_top|state~10               ; Lost fanout                                          ;
+; sound_top:u_sound_top|state~11               ; Lost fanout                                          ;
+; sound_top:u_sound_top|state~12               ; Lost fanout                                          ;
+; font_uart:u_font_uart|rx_state~8             ; Lost fanout                                          ;
+; font_uart:u_font_uart|rx_state~9             ; Lost fanout                                          ;
+; game_fsm:u_game_fsm|state~4                  ; Lost fanout                                          ;
+; game_fsm:u_game_fsm|state~5                  ; Lost fanout                                          ;
+; game_fsm:u_game_fsm|state~6                  ; Lost fanout                                          ;
+; Total Number of Removed Registers = 14       ;                                                      ;
++----------------------------------------------+------------------------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 423   ;
+; Number of registers using Synchronous Clear  ; 190   ;
+; Number of registers using Synchronous Load   ; 0     ;
+; Number of registers using Asynchronous Clear ; 379   ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 170   ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++----------------------------------------------------+
+; Inverted Register Statistics                       ;
++------------------------------------------+---------+
+; Inverted Register                        ; Fan out ;
++------------------------------------------+---------+
+; game_fsm:u_game_fsm|countdown[4]         ; 8       ;
+; game_fsm:u_game_fsm|countdown[3]         ; 9       ;
+; game_fsm:u_game_fsm|countdown[2]         ; 10      ;
+; game_fsm:u_game_fsm|countdown[1]         ; 10      ;
+; sound_top:u_sound_top|current_period[4]  ; 2       ;
+; sound_top:u_sound_top|current_period[2]  ; 2       ;
+; sound_top:u_sound_top|current_period[11] ; 3       ;
+; sound_top:u_sound_top|current_period[6]  ; 3       ;
+; sound_top:u_sound_top|current_period[5]  ; 3       ;
+; sound_top:u_sound_top|current_period[0]  ; 4       ;
+; sound_top:u_sound_top|current_period[19] ; 7       ;
+; sound_top:u_sound_top|current_period[14] ; 3       ;
+; sound_top:u_sound_top|current_period[13] ; 4       ;
+; sound_top:u_sound_top|current_period[12] ; 3       ;
+; sound_top:u_sound_top|current_period[10] ; 3       ;
+; sound_top:u_sound_top|current_period[9]  ; 3       ;
+; sound_top:u_sound_top|current_period[8]  ; 3       ;
+; sound_top:u_sound_top|current_period[7]  ; 3       ;
+; font_uart:u_font_uart|rx_sync2           ; 10      ;
+; font_uart:u_font_uart|first_load         ; 4       ;
+; font_uart:u_font_uart|rx_sync1           ; 1       ;
+; Total number of inverted registers = 21  ;         ;
++------------------------------------------+---------+
+
+
++------------------------------------------------------------------------------------+
+; Registers Packed Into Inferred Megafunctions                                       ;
++----------------------------------------+------------------------------------+------+
+; Register Name                          ; Megafunction                       ; Type ;
++----------------------------------------+------------------------------------+------+
+; font_uart:u_font_uart|vga_q_data[0..6] ; font_uart:u_font_uart|q_bram_rtl_0 ; RAM  ;
++----------------------------------------+------------------------------------+------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                               ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                     ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------------------------------------+
+; 3:1                ; 20 bits   ; 40 LEs        ; 0 LEs                ; 40 LEs                 ; Yes        ; |quizbuzz_top|btn_interface:u_btn_intf|debounce_counter[0][14] ;
+; 3:1                ; 20 bits   ; 40 LEs        ; 0 LEs                ; 40 LEs                 ; Yes        ; |quizbuzz_top|btn_interface:u_btn_intf|debounce_counter[1][13] ;
+; 3:1                ; 20 bits   ; 40 LEs        ; 0 LEs                ; 40 LEs                 ; Yes        ; |quizbuzz_top|btn_interface:u_btn_intf|debounce_counter[2][14] ;
+; 3:1                ; 20 bits   ; 40 LEs        ; 0 LEs                ; 40 LEs                 ; Yes        ; |quizbuzz_top|btn_interface:u_btn_intf|debounce_counter[3][13] ;
+; 3:1                ; 20 bits   ; 40 LEs        ; 0 LEs                ; 40 LEs                 ; Yes        ; |quizbuzz_top|sw_start_cnt[17]                                 ;
+; 3:1                ; 20 bits   ; 40 LEs        ; 0 LEs                ; 40 LEs                 ; Yes        ; |quizbuzz_top|sound_top:u_sound_top|tone_counter[17]           ;
+; 4:1                ; 26 bits   ; 52 LEs        ; 0 LEs                ; 52 LEs                 ; Yes        ; |quizbuzz_top|game_fsm:u_game_fsm|timer_1hz[7]                 ;
+; 5:1                ; 3 bits    ; 9 LEs         ; 3 LEs                ; 6 LEs                  ; Yes        ; |quizbuzz_top|font_uart:u_font_uart|rx_bit_cnt[0]              ;
+; 7:1                ; 3 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; Yes        ; |quizbuzz_top|font_uart:u_font_uart|rx_timer[7]                ;
+; 5:1                ; 24 bits   ; 72 LEs        ; 0 LEs                ; 72 LEs                 ; Yes        ; |quizbuzz_top|sound_top:u_sound_top|duration_counter[20]       ;
+; 9:1                ; 6 bits    ; 36 LEs        ; 12 LEs               ; 24 LEs                 ; Yes        ; |quizbuzz_top|font_uart:u_font_uart|rx_timer[5]                ;
+; 10:1               ; 3 bits    ; 18 LEs        ; 3 LEs                ; 15 LEs                 ; Yes        ; |quizbuzz_top|sound_top:u_sound_top|note_idx[1]                ;
+; 20:1               ; 2 bits    ; 26 LEs        ; 24 LEs               ; 2 LEs                  ; Yes        ; |quizbuzz_top|vga_ctrl:u_vga_ctrl|b[2]                         ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |quizbuzz_top|game_fsm:u_game_fsm|countdown[2]                 ;
+; 6:1                ; 2 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |quizbuzz_top|sound_top:u_sound_top|current_period[0]          ;
+; 11:1               ; 2 bits    ; 14 LEs        ; 10 LEs               ; 4 LEs                  ; Yes        ; |quizbuzz_top|sound_top:u_sound_top|current_period[2]          ;
+; 12:1               ; 2 bits    ; 16 LEs        ; 14 LEs               ; 2 LEs                  ; Yes        ; |quizbuzz_top|sound_top:u_sound_top|current_period[5]          ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |quizbuzz_top|game_fsm:u_game_fsm|sound_wrong                  ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |quizbuzz_top|vga_ctrl:u_vga_ctrl|Mux35                        ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |quizbuzz_top|vga_ctrl:u_vga_ctrl|panel_x0[1]                  ;
+; 4:1                ; 12 bits   ; 24 LEs        ; 24 LEs               ; 0 LEs                  ; No         ; |quizbuzz_top|vga_ctrl:u_vga_ctrl|Mux29                        ;
+; 4:1                ; 16 bits   ; 32 LEs        ; 32 LEs               ; 0 LEs                  ; No         ; |quizbuzz_top|game_fsm:u_game_fsm|Mux4                         ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |quizbuzz_top|btn_interface:u_btn_intf|buzz_valid              ;
+; 4:1                ; 15 bits   ; 30 LEs        ; 30 LEs               ; 0 LEs                  ; No         ; |quizbuzz_top|game_fsm:u_game_fsm|scores                       ;
+; 6:1                ; 2 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; No         ; |quizbuzz_top|font_uart:u_font_uart|Selector3                  ;
+; 8:1                ; 2 bits    ; 10 LEs        ; 4 LEs                ; 6 LEs                  ; No         ; |quizbuzz_top|font_uart:u_font_uart|Selector2                  ;
+; 10:1               ; 5 bits    ; 30 LEs        ; 30 LEs               ; 0 LEs                  ; No         ; |quizbuzz_top|vga_ctrl:u_vga_ctrl|rem1[9]                      ;
+; 16:1               ; 6 bits    ; 60 LEs        ; 24 LEs               ; 36 LEs                 ; No         ; |quizbuzz_top|sound_top:u_sound_top|Selector42                 ;
+; 16:1               ; 2 bits    ; 20 LEs        ; 10 LEs               ; 10 LEs                 ; No         ; |quizbuzz_top|game_fsm:u_game_fsm|next_state.ANSWER            ;
+; 18:1               ; 2 bits    ; 24 LEs        ; 12 LEs               ; 12 LEs                 ; No         ; |quizbuzz_top|game_fsm:u_game_fsm|next_state.SHOW_Q            ;
+; 17:1               ; 2 bits    ; 22 LEs        ; 12 LEs               ; 10 LEs                 ; No         ; |quizbuzz_top|game_fsm:u_game_fsm|next_state.LOAD_Q            ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------+
+; Source assignments for font_uart:u_font_uart|altsyncram:q_bram_rtl_0|altsyncram_u9n1:auto_generated ;
++---------------------------------+--------------------+------+---------------------------------------+
+; Assignment                      ; Value              ; From ; To                                    ;
++---------------------------------+--------------------+------+---------------------------------------+
+; OPTIMIZE_POWER_DURING_SYNTHESIS ; NORMAL_COMPILATION ; -    ; -                                     ;
++---------------------------------+--------------------+------+---------------------------------------+
+
+
++------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: font_uart:u_font_uart|altsyncram:q_bram_rtl_0 ;
++------------------------------------+----------------------+------------------------------------+
+; Parameter Name                     ; Value                ; Type                               ;
++------------------------------------+----------------------+------------------------------------+
+; BYTE_SIZE_BLOCK                    ; 8                    ; Untyped                            ;
+; AUTO_CARRY_CHAINS                  ; ON                   ; AUTO_CARRY                         ;
+; IGNORE_CARRY_BUFFERS               ; OFF                  ; IGNORE_CARRY                       ;
+; AUTO_CASCADE_CHAINS                ; ON                   ; AUTO_CASCADE                       ;
+; IGNORE_CASCADE_BUFFERS             ; OFF                  ; IGNORE_CASCADE                     ;
+; WIDTH_BYTEENA                      ; 1                    ; Untyped                            ;
+; OPERATION_MODE                     ; DUAL_PORT            ; Untyped                            ;
+; WIDTH_A                            ; 7                    ; Untyped                            ;
+; WIDTHAD_A                          ; 13                   ; Untyped                            ;
+; NUMWORDS_A                         ; 8192                 ; Untyped                            ;
+; OUTDATA_REG_A                      ; UNREGISTERED         ; Untyped                            ;
+; ADDRESS_ACLR_A                     ; NONE                 ; Untyped                            ;
+; OUTDATA_ACLR_A                     ; NONE                 ; Untyped                            ;
+; WRCONTROL_ACLR_A                   ; NONE                 ; Untyped                            ;
+; INDATA_ACLR_A                      ; NONE                 ; Untyped                            ;
+; BYTEENA_ACLR_A                     ; NONE                 ; Untyped                            ;
+; WIDTH_B                            ; 7                    ; Untyped                            ;
+; WIDTHAD_B                          ; 13                   ; Untyped                            ;
+; NUMWORDS_B                         ; 8192                 ; Untyped                            ;
+; INDATA_REG_B                       ; CLOCK1               ; Untyped                            ;
+; WRCONTROL_WRADDRESS_REG_B          ; CLOCK1               ; Untyped                            ;
+; RDCONTROL_REG_B                    ; CLOCK1               ; Untyped                            ;
+; ADDRESS_REG_B                      ; CLOCK0               ; Untyped                            ;
+; OUTDATA_REG_B                      ; UNREGISTERED         ; Untyped                            ;
+; BYTEENA_REG_B                      ; CLOCK1               ; Untyped                            ;
+; INDATA_ACLR_B                      ; NONE                 ; Untyped                            ;
+; WRCONTROL_ACLR_B                   ; NONE                 ; Untyped                            ;
+; ADDRESS_ACLR_B                     ; NONE                 ; Untyped                            ;
+; OUTDATA_ACLR_B                     ; NONE                 ; Untyped                            ;
+; RDCONTROL_ACLR_B                   ; NONE                 ; Untyped                            ;
+; BYTEENA_ACLR_B                     ; NONE                 ; Untyped                            ;
+; WIDTH_BYTEENA_A                    ; 1                    ; Untyped                            ;
+; WIDTH_BYTEENA_B                    ; 1                    ; Untyped                            ;
+; RAM_BLOCK_TYPE                     ; AUTO                 ; Untyped                            ;
+; BYTE_SIZE                          ; 8                    ; Untyped                            ;
+; READ_DURING_WRITE_MODE_MIXED_PORTS ; OLD_DATA             ; Untyped                            ;
+; READ_DURING_WRITE_MODE_PORT_A      ; NEW_DATA_NO_NBE_READ ; Untyped                            ;
+; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ ; Untyped                            ;
+; INIT_FILE                          ; UNUSED               ; Untyped                            ;
+; INIT_FILE_LAYOUT                   ; PORT_A               ; Untyped                            ;
+; MAXIMUM_DEPTH                      ; 0                    ; Untyped                            ;
+; CLOCK_ENABLE_INPUT_A               ; NORMAL               ; Untyped                            ;
+; CLOCK_ENABLE_INPUT_B               ; NORMAL               ; Untyped                            ;
+; CLOCK_ENABLE_OUTPUT_A              ; NORMAL               ; Untyped                            ;
+; CLOCK_ENABLE_OUTPUT_B              ; NORMAL               ; Untyped                            ;
+; CLOCK_ENABLE_CORE_A                ; USE_INPUT_CLKEN      ; Untyped                            ;
+; CLOCK_ENABLE_CORE_B                ; USE_INPUT_CLKEN      ; Untyped                            ;
+; ENABLE_ECC                         ; FALSE                ; Untyped                            ;
+; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                ; Untyped                            ;
+; WIDTH_ECCSTATUS                    ; 3                    ; Untyped                            ;
+; DEVICE_FAMILY                      ; Cyclone V            ; Untyped                            ;
+; CBXI_PARAMETER                     ; altsyncram_u9n1      ; Untyped                            ;
++------------------------------------+----------------------+------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------+
+; altsyncram Parameter Settings by Entity Instance                                          ;
++-------------------------------------------+-----------------------------------------------+
+; Name                                      ; Value                                         ;
++-------------------------------------------+-----------------------------------------------+
+; Number of entity instances                ; 1                                             ;
+; Entity Instance                           ; font_uart:u_font_uart|altsyncram:q_bram_rtl_0 ;
+;     -- OPERATION_MODE                     ; DUAL_PORT                                     ;
+;     -- WIDTH_A                            ; 7                                             ;
+;     -- NUMWORDS_A                         ; 8192                                          ;
+;     -- OUTDATA_REG_A                      ; UNREGISTERED                                  ;
+;     -- WIDTH_B                            ; 7                                             ;
+;     -- NUMWORDS_B                         ; 8192                                          ;
+;     -- ADDRESS_REG_B                      ; CLOCK0                                        ;
+;     -- OUTDATA_REG_B                      ; UNREGISTERED                                  ;
+;     -- RAM_BLOCK_TYPE                     ; AUTO                                          ;
+;     -- READ_DURING_WRITE_MODE_MIXED_PORTS ; OLD_DATA                                      ;
++-------------------------------------------+-----------------------------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; arriav_ff             ; 423                         ;
+;     CLR               ; 163                         ;
+;     CLR SCLR          ; 54                          ;
+;     ENA               ; 8                           ;
+;     ENA CLR           ; 26                          ;
+;     ENA CLR SCLR      ; 136                         ;
+;     plain             ; 36                          ;
+; arriav_lcell_comb     ; 1607                        ;
+;     arith             ; 435                         ;
+;         0 data inputs ; 4                           ;
+;         1 data inputs ; 378                         ;
+;         2 data inputs ; 38                          ;
+;         3 data inputs ; 5                           ;
+;         4 data inputs ; 8                           ;
+;         5 data inputs ; 2                           ;
+;     extend            ; 31                          ;
+;         7 data inputs ; 31                          ;
+;     normal            ; 1141                        ;
+;         0 data inputs ; 1                           ;
+;         1 data inputs ; 11                          ;
+;         2 data inputs ; 101                         ;
+;         3 data inputs ; 96                          ;
+;         4 data inputs ; 229                         ;
+;         5 data inputs ; 253                         ;
+;         6 data inputs ; 450                         ;
+; arriav_mac            ; 1                           ;
+; boundary_port         ; 42                          ;
+; stratixv_ram_block    ; 7                           ;
+;                       ;                             ;
+; Max LUT depth         ; 26.50                       ;
+; Average LUT depth     ; 11.54                       ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:24     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+    Info: Processing started: Thu May 14 17:06:31 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off quizbuzz_pro_plus -c quizbuzz_pro_plus
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 12 of the 12 processors detected
+Info (12021): Found 1 design units, including 1 entities, in source file btn_interface.sv
+    Info (12023): Found entity 1: btn_interface File: C:/Users/Melih/Desktop/python/fpgaproj/btn_interface.sv Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file game_fsm.sv
+    Info (12023): Found entity 1: game_fsm File: C:/Users/Melih/Desktop/python/fpgaproj/game_fsm.sv Line: 2
+Info (12021): Found 1 design units, including 1 entities, in source file font_uart.sv
+    Info (12023): Found entity 1: font_uart File: C:/Users/Melih/Desktop/python/fpgaproj/font_uart.sv Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file vga_ctrl.sv
+    Info (12023): Found entity 1: vga_ctrl File: C:/Users/Melih/Desktop/python/fpgaproj/vga_ctrl.sv Line: 2
+Info (12021): Found 1 design units, including 1 entities, in source file sound_top.sv
+    Info (12023): Found entity 1: sound_top File: C:/Users/Melih/Desktop/python/fpgaproj/sound_top.sv Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file quizbuzz_top.sv
+    Info (12023): Found entity 1: quizbuzz_top File: C:/Users/Melih/Desktop/python/fpgaproj/quizbuzz_top.sv Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file tb_quizbuzz.sv
+    Info (12023): Found entity 1: tb_quizbuzz File: C:/Users/Melih/Desktop/python/fpgaproj/tb_quizbuzz.sv Line: 3
+Info (12127): Elaborating entity "quizbuzz_top" for the top level hierarchy
+Warning (10230): Verilog HDL assignment warning at quizbuzz_top.sv(93): truncated value with size 32 to match size of target (20) File: C:/Users/Melih/Desktop/python/fpgaproj/quizbuzz_top.sv Line: 93
+Info (12128): Elaborating entity "btn_interface" for hierarchy "btn_interface:u_btn_intf" File: C:/Users/Melih/Desktop/python/fpgaproj/quizbuzz_top.sv Line: 161
+Warning (10230): Verilog HDL assignment warning at btn_interface.sv(45): truncated value with size 32 to match size of target (20) File: C:/Users/Melih/Desktop/python/fpgaproj/btn_interface.sv Line: 45
+Info (12128): Elaborating entity "game_fsm" for hierarchy "game_fsm:u_game_fsm" File: C:/Users/Melih/Desktop/python/fpgaproj/quizbuzz_top.sv Line: 198
+Info (10264): Verilog HDL Case Statement information at game_fsm.sv(82): all case item expressions in this case statement are onehot File: C:/Users/Melih/Desktop/python/fpgaproj/game_fsm.sv Line: 82
+Info (12128): Elaborating entity "font_uart" for hierarchy "font_uart:u_font_uart" File: C:/Users/Melih/Desktop/python/fpgaproj/quizbuzz_top.sv Line: 220
+Warning (10230): Verilog HDL assignment warning at font_uart.sv(1115): truncated value with size 32 to match size of target (5) File: C:/Users/Melih/Desktop/python/fpgaproj/font_uart.sv Line: 1115
+Warning (10230): Verilog HDL assignment warning at font_uart.sv(1164): truncated value with size 32 to match size of target (9) File: C:/Users/Melih/Desktop/python/fpgaproj/font_uart.sv Line: 1164
+Warning (10230): Verilog HDL assignment warning at font_uart.sv(1172): truncated value with size 32 to match size of target (9) File: C:/Users/Melih/Desktop/python/fpgaproj/font_uart.sv Line: 1172
+Warning (10230): Verilog HDL assignment warning at font_uart.sv(1178): truncated value with size 32 to match size of target (9) File: C:/Users/Melih/Desktop/python/fpgaproj/font_uart.sv Line: 1178
+Warning (10230): Verilog HDL assignment warning at font_uart.sv(1185): truncated value with size 32 to match size of target (9) File: C:/Users/Melih/Desktop/python/fpgaproj/font_uart.sv Line: 1185
+Warning (10230): Verilog HDL assignment warning at font_uart.sv(1189): truncated value with size 32 to match size of target (3) File: C:/Users/Melih/Desktop/python/fpgaproj/font_uart.sv Line: 1189
+Warning (10230): Verilog HDL assignment warning at font_uart.sv(1192): truncated value with size 32 to match size of target (9) File: C:/Users/Melih/Desktop/python/fpgaproj/font_uart.sv Line: 1192
+Warning (10230): Verilog HDL assignment warning at font_uart.sv(1209): truncated value with size 32 to match size of target (13) File: C:/Users/Melih/Desktop/python/fpgaproj/font_uart.sv Line: 1209
+Warning (10230): Verilog HDL assignment warning at font_uart.sv(1214): truncated value with size 32 to match size of target (9) File: C:/Users/Melih/Desktop/python/fpgaproj/font_uart.sv Line: 1214
+Warning (10030): Net "font_rom.data_a" at font_uart.sv(31) has no driver or initial value, using a default initial value '0' File: C:/Users/Melih/Desktop/python/fpgaproj/font_uart.sv Line: 31
+Warning (10030): Net "font_rom.waddr_a" at font_uart.sv(31) has no driver or initial value, using a default initial value '0' File: C:/Users/Melih/Desktop/python/fpgaproj/font_uart.sv Line: 31
+Warning (10030): Net "font_rom.we_a" at font_uart.sv(31) has no driver or initial value, using a default initial value '0' File: C:/Users/Melih/Desktop/python/fpgaproj/font_uart.sv Line: 31
+Info (12128): Elaborating entity "vga_ctrl" for hierarchy "vga_ctrl:u_vga_ctrl" File: C:/Users/Melih/Desktop/python/fpgaproj/quizbuzz_top.sv Line: 254
+Warning (10230): Verilog HDL assignment warning at vga_ctrl.sv(63): truncated value with size 10 to match size of target (3) File: C:/Users/Melih/Desktop/python/fpgaproj/vga_ctrl.sv Line: 63
+Warning (10230): Verilog HDL assignment warning at vga_ctrl.sv(65): truncated value with size 10 to match size of target (3) File: C:/Users/Melih/Desktop/python/fpgaproj/vga_ctrl.sv Line: 65
+Warning (10230): Verilog HDL assignment warning at vga_ctrl.sv(70): truncated value with size 10 to match size of target (5) File: C:/Users/Melih/Desktop/python/fpgaproj/vga_ctrl.sv Line: 70
+Warning (10230): Verilog HDL assignment warning at vga_ctrl.sv(74): truncated value with size 10 to match size of target (3) File: C:/Users/Melih/Desktop/python/fpgaproj/vga_ctrl.sv Line: 74
+Warning (10230): Verilog HDL assignment warning at vga_ctrl.sv(82): truncated value with size 10 to match size of target (3) File: C:/Users/Melih/Desktop/python/fpgaproj/vga_ctrl.sv Line: 82
+Warning (10230): Verilog HDL assignment warning at vga_ctrl.sv(114): truncated value with size 10 to match size of target (4) File: C:/Users/Melih/Desktop/python/fpgaproj/vga_ctrl.sv Line: 114
+Warning (10230): Verilog HDL assignment warning at vga_ctrl.sv(136): truncated value with size 10 to match size of target (4) File: C:/Users/Melih/Desktop/python/fpgaproj/vga_ctrl.sv Line: 136
+Warning (10230): Verilog HDL assignment warning at vga_ctrl.sv(198): truncated value with size 10 to match size of target (8) File: C:/Users/Melih/Desktop/python/fpgaproj/vga_ctrl.sv Line: 198
+Warning (10230): Verilog HDL assignment warning at vga_ctrl.sv(199): truncated value with size 10 to match size of target (8) File: C:/Users/Melih/Desktop/python/fpgaproj/vga_ctrl.sv Line: 199
+Warning (10230): Verilog HDL assignment warning at vga_ctrl.sv(217): truncated value with size 8 to match size of target (3) File: C:/Users/Melih/Desktop/python/fpgaproj/vga_ctrl.sv Line: 217
+Warning (10230): Verilog HDL assignment warning at vga_ctrl.sv(251): truncated value with size 8 to match size of target (3) File: C:/Users/Melih/Desktop/python/fpgaproj/vga_ctrl.sv Line: 251
+Warning (10230): Verilog HDL assignment warning at vga_ctrl.sv(305): truncated value with size 10 to match size of target (3) File: C:/Users/Melih/Desktop/python/fpgaproj/vga_ctrl.sv Line: 305
+Warning (10230): Verilog HDL assignment warning at vga_ctrl.sv(307): truncated value with size 10 to match size of target (3) File: C:/Users/Melih/Desktop/python/fpgaproj/vga_ctrl.sv Line: 307
+Warning (10230): Verilog HDL assignment warning at vga_ctrl.sv(311): truncated value with size 10 to match size of target (3) File: C:/Users/Melih/Desktop/python/fpgaproj/vga_ctrl.sv Line: 311
+Warning (10230): Verilog HDL assignment warning at vga_ctrl.sv(313): truncated value with size 10 to match size of target (3) File: C:/Users/Melih/Desktop/python/fpgaproj/vga_ctrl.sv Line: 313
+Warning (10230): Verilog HDL assignment warning at vga_ctrl.sv(315): truncated value with size 10 to match size of target (3) File: C:/Users/Melih/Desktop/python/fpgaproj/vga_ctrl.sv Line: 315
+Warning (10230): Verilog HDL assignment warning at vga_ctrl.sv(317): truncated value with size 10 to match size of target (3) File: C:/Users/Melih/Desktop/python/fpgaproj/vga_ctrl.sv Line: 317
+Warning (10230): Verilog HDL assignment warning at vga_ctrl.sv(319): truncated value with size 10 to match size of target (3) File: C:/Users/Melih/Desktop/python/fpgaproj/vga_ctrl.sv Line: 319
+Warning (10230): Verilog HDL assignment warning at vga_ctrl.sv(327): truncated value with size 10 to match size of target (3) File: C:/Users/Melih/Desktop/python/fpgaproj/vga_ctrl.sv Line: 327
+Warning (10230): Verilog HDL assignment warning at vga_ctrl.sv(328): truncated value with size 8 to match size of target (3) File: C:/Users/Melih/Desktop/python/fpgaproj/vga_ctrl.sv Line: 328
+Warning (10230): Verilog HDL assignment warning at vga_ctrl.sv(329): truncated value with size 8 to match size of target (3) File: C:/Users/Melih/Desktop/python/fpgaproj/vga_ctrl.sv Line: 329
+Warning (10230): Verilog HDL assignment warning at vga_ctrl.sv(383): truncated value with size 9 to match size of target (8) File: C:/Users/Melih/Desktop/python/fpgaproj/vga_ctrl.sv Line: 383
+Warning (10230): Verilog HDL assignment warning at vga_ctrl.sv(388): truncated value with size 9 to match size of target (8) File: C:/Users/Melih/Desktop/python/fpgaproj/vga_ctrl.sv Line: 388
+Warning (10230): Verilog HDL assignment warning at vga_ctrl.sv(389): truncated value with size 9 to match size of target (8) File: C:/Users/Melih/Desktop/python/fpgaproj/vga_ctrl.sv Line: 389
+Info (12128): Elaborating entity "sound_top" for hierarchy "sound_top:u_sound_top" File: C:/Users/Melih/Desktop/python/fpgaproj/quizbuzz_top.sv Line: 270
+Warning (10230): Verilog HDL assignment warning at sound_top.sv(68): truncated value with size 32 to match size of target (20) File: C:/Users/Melih/Desktop/python/fpgaproj/sound_top.sv Line: 68
+Warning (10230): Verilog HDL assignment warning at sound_top.sv(101): truncated value with size 32 to match size of target (3) File: C:/Users/Melih/Desktop/python/fpgaproj/sound_top.sv Line: 101
+Warning (10230): Verilog HDL assignment warning at sound_top.sv(103): truncated value with size 32 to match size of target (24) File: C:/Users/Melih/Desktop/python/fpgaproj/sound_top.sv Line: 103
+Warning (10230): Verilog HDL assignment warning at sound_top.sv(118): truncated value with size 32 to match size of target (3) File: C:/Users/Melih/Desktop/python/fpgaproj/sound_top.sv Line: 118
+Warning (10230): Verilog HDL assignment warning at sound_top.sv(120): truncated value with size 32 to match size of target (24) File: C:/Users/Melih/Desktop/python/fpgaproj/sound_top.sv Line: 120
+Warning (10230): Verilog HDL assignment warning at sound_top.sv(134): truncated value with size 32 to match size of target (3) File: C:/Users/Melih/Desktop/python/fpgaproj/sound_top.sv Line: 134
+Warning (10230): Verilog HDL assignment warning at sound_top.sv(136): truncated value with size 32 to match size of target (24) File: C:/Users/Melih/Desktop/python/fpgaproj/sound_top.sv Line: 136
+Warning (10230): Verilog HDL assignment warning at sound_top.sv(150): truncated value with size 32 to match size of target (3) File: C:/Users/Melih/Desktop/python/fpgaproj/sound_top.sv Line: 150
+Warning (10230): Verilog HDL assignment warning at sound_top.sv(152): truncated value with size 32 to match size of target (24) File: C:/Users/Melih/Desktop/python/fpgaproj/sound_top.sv Line: 152
+Warning (10230): Verilog HDL assignment warning at sound_top.sv(172): truncated value with size 32 to match size of target (24) File: C:/Users/Melih/Desktop/python/fpgaproj/sound_top.sv Line: 172
+Info (276014): Found 1 instances of uninferred RAM logic
+    Info (276007): RAM logic "font_uart:u_font_uart|font_rom" is uninferred due to asynchronous read logic File: C:/Users/Melih/Desktop/python/fpgaproj/font_uart.sv Line: 31
+Info (19000): Inferred 1 megafunctions from design logic
+    Info (276029): Inferred altsyncram megafunction from the following design logic: "font_uart:u_font_uart|q_bram_rtl_0" 
+        Info (286033): Parameter OPERATION_MODE set to DUAL_PORT
+        Info (286033): Parameter WIDTH_A set to 7
+        Info (286033): Parameter WIDTHAD_A set to 13
+        Info (286033): Parameter NUMWORDS_A set to 8192
+        Info (286033): Parameter WIDTH_B set to 7
+        Info (286033): Parameter WIDTHAD_B set to 13
+        Info (286033): Parameter NUMWORDS_B set to 8192
+        Info (286033): Parameter ADDRESS_ACLR_A set to NONE
+        Info (286033): Parameter OUTDATA_REG_B set to UNREGISTERED
+        Info (286033): Parameter ADDRESS_ACLR_B set to NONE
+        Info (286033): Parameter OUTDATA_ACLR_B set to NONE
+        Info (286033): Parameter ADDRESS_REG_B set to CLOCK0
+        Info (286033): Parameter INDATA_ACLR_A set to NONE
+        Info (286033): Parameter WRCONTROL_ACLR_A set to NONE
+        Info (286033): Parameter READ_DURING_WRITE_MODE_MIXED_PORTS set to OLD_DATA
+Info (12130): Elaborated megafunction instantiation "font_uart:u_font_uart|altsyncram:q_bram_rtl_0"
+Info (12133): Instantiated megafunction "font_uart:u_font_uart|altsyncram:q_bram_rtl_0" with the following parameter:
+    Info (12134): Parameter "OPERATION_MODE" = "DUAL_PORT"
+    Info (12134): Parameter "WIDTH_A" = "7"
+    Info (12134): Parameter "WIDTHAD_A" = "13"
+    Info (12134): Parameter "NUMWORDS_A" = "8192"
+    Info (12134): Parameter "WIDTH_B" = "7"
+    Info (12134): Parameter "WIDTHAD_B" = "13"
+    Info (12134): Parameter "NUMWORDS_B" = "8192"
+    Info (12134): Parameter "ADDRESS_ACLR_A" = "NONE"
+    Info (12134): Parameter "OUTDATA_REG_B" = "UNREGISTERED"
+    Info (12134): Parameter "ADDRESS_ACLR_B" = "NONE"
+    Info (12134): Parameter "OUTDATA_ACLR_B" = "NONE"
+    Info (12134): Parameter "ADDRESS_REG_B" = "CLOCK0"
+    Info (12134): Parameter "INDATA_ACLR_A" = "NONE"
+    Info (12134): Parameter "WRCONTROL_ACLR_A" = "NONE"
+    Info (12134): Parameter "READ_DURING_WRITE_MODE_MIXED_PORTS" = "OLD_DATA"
+Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_u9n1.tdf
+    Info (12023): Found entity 1: altsyncram_u9n1 File: C:/Users/Melih/Desktop/python/fpgaproj/db/altsyncram_u9n1.tdf Line: 28
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "vga_sync_n" is stuck at GND File: C:/Users/Melih/Desktop/python/fpgaproj/quizbuzz_top.sv Line: 21
+Info (286030): Timing-Driven Synthesis is running
+Info (17049): 8 registers lost all their fanouts during netlist optimizations.
+Info (144001): Generated suppressed messages file C:/Users/Melih/Desktop/python/fpgaproj/output_files/quizbuzz_pro_plus.map.smsg
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Info (21057): Implemented 1702 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 12 input pins
+    Info (21059): Implemented 30 output pins
+    Info (21061): Implemented 1652 logic cells
+    Info (21064): Implemented 7 RAM segments
+    Info (21062): Implemented 1 DSP elements
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 51 warnings
+    Info: Peak virtual memory: 4927 megabytes
+    Info: Processing ended: Thu May 14 17:07:16 2026
+    Info: Elapsed time: 00:00:45
+    Info: Total CPU time (on all processors): 00:01:02
+
+
++------------------------------------------+
+; Analysis & Synthesis Suppressed Messages ;
++------------------------------------------+
+The suppressed messages can be found in C:/Users/Melih/Desktop/python/fpgaproj/output_files/quizbuzz_pro_plus.map.smsg.
+
+

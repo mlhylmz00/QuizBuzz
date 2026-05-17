@@ -1,0 +1,27 @@
+
+State Machine - |quizbuzz_top|sound_top:u_sound_top|state
+Name state.SEQ_BTN_PRESS state.SEQ_GAMEOVER state.SEQ_TIMEOUT state.SEQ_WRONG state.SEQ_CORRECT state.IDLE 
+state.IDLE 0 0 0 0 0 0 
+state.SEQ_CORRECT 0 0 0 0 1 1 
+state.SEQ_WRONG 0 0 0 1 0 1 
+state.SEQ_TIMEOUT 0 0 1 0 0 1 
+state.SEQ_GAMEOVER 0 1 0 0 0 1 
+state.SEQ_BTN_PRESS 1 0 0 0 0 1 
+
+State Machine - |quizbuzz_top|font_uart:u_font_uart|rx_state
+Name rx_state.RX_STOP rx_state.RX_DATA rx_state.RX_START rx_state.RX_IDLE 
+rx_state.RX_IDLE 0 0 0 0 
+rx_state.RX_START 0 0 1 1 
+rx_state.RX_DATA 0 1 0 1 
+rx_state.RX_STOP 1 0 0 1 
+
+State Machine - |quizbuzz_top|game_fsm:u_game_fsm|state
+Name state.GAME_OVER state.NEXT state.SCORE_UPDATE state.ANSWER state.BUZZ_WAIT state.SHOW_Q state.LOAD_Q state.IDLE 
+state.IDLE 0 0 0 0 0 0 0 0 
+state.LOAD_Q 0 0 0 0 0 0 1 1 
+state.SHOW_Q 0 0 0 0 0 1 0 1 
+state.BUZZ_WAIT 0 0 0 0 1 0 0 1 
+state.ANSWER 0 0 0 1 0 0 0 1 
+state.SCORE_UPDATE 0 0 1 0 0 0 0 1 
+state.NEXT 0 1 0 0 0 0 0 1 
+state.GAME_OVER 1 0 0 0 0 0 0 1 

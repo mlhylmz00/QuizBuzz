@@ -1,0 +1,165 @@
+------------------------------------------------------------
+Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Slow 1100mV 85C Model Setup 'vga_ctrl:u_vga_ctrl|clk_25'
+Slack : -18.757
+TNS   : -575.906
+
+Type  : Slow 1100mV 85C Model Setup 'clk'
+Slack : -4.883
+TNS   : -2094.744
+
+Type  : Slow 1100mV 85C Model Hold 'clk'
+Slack : 0.175
+TNS   : 0.000
+
+Type  : Slow 1100mV 85C Model Hold 'vga_ctrl:u_vga_ctrl|clk_25'
+Slack : 0.669
+TNS   : 0.000
+
+Type  : Slow 1100mV 85C Model Recovery 'vga_ctrl:u_vga_ctrl|clk_25'
+Slack : -3.366
+TNS   : -95.728
+
+Type  : Slow 1100mV 85C Model Recovery 'clk'
+Slack : -3.139
+TNS   : -576.333
+
+Type  : Slow 1100mV 85C Model Removal 'clk'
+Slack : 0.586
+TNS   : 0.000
+
+Type  : Slow 1100mV 85C Model Removal 'vga_ctrl:u_vga_ctrl|clk_25'
+Slack : 1.976
+TNS   : 0.000
+
+Type  : Slow 1100mV 85C Model Minimum Pulse Width 'clk'
+Slack : -2.636
+TNS   : -1439.849
+
+Type  : Slow 1100mV 85C Model Minimum Pulse Width 'vga_ctrl:u_vga_ctrl|clk_25'
+Slack : -0.413
+TNS   : -40.375
+
+Type  : Slow 1100mV 0C Model Setup 'vga_ctrl:u_vga_ctrl|clk_25'
+Slack : -18.552
+TNS   : -565.284
+
+Type  : Slow 1100mV 0C Model Setup 'clk'
+Slack : -4.854
+TNS   : -2012.050
+
+Type  : Slow 1100mV 0C Model Hold 'clk'
+Slack : -0.089
+TNS   : -0.089
+
+Type  : Slow 1100mV 0C Model Hold 'vga_ctrl:u_vga_ctrl|clk_25'
+Slack : 0.658
+TNS   : 0.000
+
+Type  : Slow 1100mV 0C Model Recovery 'vga_ctrl:u_vga_ctrl|clk_25'
+Slack : -3.409
+TNS   : -99.086
+
+Type  : Slow 1100mV 0C Model Recovery 'clk'
+Slack : -3.303
+TNS   : -533.854
+
+Type  : Slow 1100mV 0C Model Removal 'clk'
+Slack : 0.541
+TNS   : 0.000
+
+Type  : Slow 1100mV 0C Model Removal 'vga_ctrl:u_vga_ctrl|clk_25'
+Slack : 2.072
+TNS   : 0.000
+
+Type  : Slow 1100mV 0C Model Minimum Pulse Width 'clk'
+Slack : -2.636
+TNS   : -1410.547
+
+Type  : Slow 1100mV 0C Model Minimum Pulse Width 'vga_ctrl:u_vga_ctrl|clk_25'
+Slack : -0.408
+TNS   : -39.698
+
+Type  : Fast 1100mV 85C Model Setup 'vga_ctrl:u_vga_ctrl|clk_25'
+Slack : -10.790
+TNS   : -330.991
+
+Type  : Fast 1100mV 85C Model Setup 'clk'
+Slack : -3.072
+TNS   : -1036.247
+
+Type  : Fast 1100mV 85C Model Hold 'clk'
+Slack : 0.149
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Hold 'vga_ctrl:u_vga_ctrl|clk_25'
+Slack : 0.353
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Recovery 'clk'
+Slack : -2.112
+TNS   : -226.812
+
+Type  : Fast 1100mV 85C Model Recovery 'vga_ctrl:u_vga_ctrl|clk_25'
+Slack : -1.600
+TNS   : -40.364
+
+Type  : Fast 1100mV 85C Model Removal 'clk'
+Slack : 0.316
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Removal 'vga_ctrl:u_vga_ctrl|clk_25'
+Slack : 0.778
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Minimum Pulse Width 'clk'
+Slack : -2.636
+TNS   : -1343.366
+
+Type  : Fast 1100mV 85C Model Minimum Pulse Width 'vga_ctrl:u_vga_ctrl|clk_25'
+Slack : -0.161
+TNS   : -4.379
+
+Type  : Fast 1100mV 0C Model Setup 'vga_ctrl:u_vga_ctrl|clk_25'
+Slack : -9.711
+TNS   : -294.552
+
+Type  : Fast 1100mV 0C Model Setup 'clk'
+Slack : -2.672
+TNS   : -868.218
+
+Type  : Fast 1100mV 0C Model Hold 'clk'
+Slack : -0.052
+TNS   : -0.099
+
+Type  : Fast 1100mV 0C Model Hold 'vga_ctrl:u_vga_ctrl|clk_25'
+Slack : 0.320
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Recovery 'clk'
+Slack : -1.936
+TNS   : -161.833
+
+Type  : Fast 1100mV 0C Model Recovery 'vga_ctrl:u_vga_ctrl|clk_25'
+Slack : -1.501
+TNS   : -39.006
+
+Type  : Fast 1100mV 0C Model Removal 'clk'
+Slack : 0.288
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Removal 'vga_ctrl:u_vga_ctrl|clk_25'
+Slack : 0.778
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Minimum Pulse Width 'clk'
+Slack : -2.636
+TNS   : -1405.108
+
+Type  : Fast 1100mV 0C Model Minimum Pulse Width 'vga_ctrl:u_vga_ctrl|clk_25'
+Slack : -0.096
+TNS   : -1.514
+
+------------------------------------------------------------

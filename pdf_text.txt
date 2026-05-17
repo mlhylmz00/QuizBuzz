@@ -1,0 +1,379 @@
+QuizBuzz Pro+   |   Advanced Digital Design — Donem Sonu Projesi 
+Sayfa 1 / 12          KV260 + Vivado + SystemVerilog 
+Advanced Digital Design 
+Donem Sonu Projesi — Proje Teklifi 
+QuizBuzz Pro+ 
+FPGA Tabanli 4 Oyunculu Bilgi Yarisma Sistemi 
+VGA Display  |  UART Soru Yukleyici  |  Cok Tonlu Ses  |  Akilli Puanlama 
+Ekip Buyuklugu 5 Kisi 
+Sure 4 Hafta 
+Hedef Board AMD Kria KV260 
+HDL SystemVerilog 
+Arac Zinciri Vivado 2023.x + Vitis 
+Zorluk Seviyesi Orta 
+ 
+  QuizBuzz Pro+   |   Advanced Digital Design — Donem Sonu Projesi 
+Sayfa 2 / 12          KV260 + Vivado + SystemVerilog 
+1. Proje Ozeti 
+ 
+QuizBuzz Pro+, AMD Kria KV260 FPGA boardu uzerinde SystemVerilog ile gelistirilecek, dort 
+oyunculu gercek zamanli bilgi yarisma sistemidir. Sistem; oyuncularin kimin once bastigi nanosaniye 
+hassasiyetinde belirlenerek buzzer'a bastigi, sorularin VGA displa y uzerinde gosterildigi, sesli 
+geribildirim alindigi ve zaman bonuslu puanlama ile oyunun yonetildigi butunlesik bir dijital tasarim 
+projesidir. 
+ 
+Proje, dersin tum temel konularini tek bir calismasinda birlestirmektedir: senkron FSM tasarimi, VGA 
+display zamanlama, UART haberlesme protokolu, PWM ses sentezi ve donanim debounce devreleri. 
+Her ekip uyesi kendi modulunden birincil sorumlu olup, moduller arasindaki arayuz sozlesmesi hafta 
+basinda belirlenecektir. 
+ 
+Hoca Kriterlerine Uygunluk 
+a) Zorlu — VGA timing, font ROM ve UART alici orta zorlukta gercek donanim problemleri 
+b) Ilham verici — 4 kisi ayni anda FPGA ile oyun oynamak son derece etkileyici bir demo 
+c) Emek isteyen — 5 farkli modül, 5 farkli domain gerektiriyor 
+d) Gercek problem cozer — Egitim teknolojisi: Kahoot benzeri bir sistem tamamen FPGA 
+uzerinde 
+e) Eglenceli — Demo sirasinda seyirciler sirada bekleyerek oynamak istiyor 
+f) Farklı birimler — Buton, LED, VGA display, buzzer, UART 
+g) Ozgunluk — FPGA tabanli, sistemin tamami donanim HDL ile yaziliyor; yazilim yok 
+ 
+  QuizBuzz Pro+   |   Advanced Digital Design — Donem Sonu Projesi 
+Sayfa 3 / 12          KV260 + Vivado + SystemVerilog 
+2. Sistem Mimarisi 
+ 
+Sistem bes bagimsiz SystemVerilog modulunden olusur. Her modul kendi testbenchi ile bagimsiz 
+olarak test edilir, ardindan top-level modulde birlestirilir. 
+ 
+2.1 Modul Genel Bakisi 
+ 
+Modul Sorumluluk Icindekiler Kisi Zorluk 
+btn_interface Buton & Debounce 4-kanal debounce, priority 
+encoder, lockout register K1 Kolay 
+game_fsm Oyun mantigi & 
+skor 
+Ana FSM, 10sn timer, zaman 
+bonusu, skor bank K2 Orta 
+vga_ctrl 
+Display 
+zamanlama & 
+sprite 
+VGA timing, piksel koordinatlari, 
+renk cikisi K3 En zor 
+font_uart Font ROM & soru 
+yukleme 
+8x8 karakter ROM, UART RX, 
+BRAM yazici K4 Orta 
+sound_top Ses + entegrasyon PWM sentez, nota sekansi, top-
+level, XDC K5 Kolay-
+Orta 
+ 
+2.2 Oyun Akisi Durum Makinesi 
+ 
+Ana oyun FSM'i asagidaki durumlari sirayla gecmektedir: 
+ 
+1. IDLE — Baslanmak icin bekle, skor sifirla 
+2. LOAD_Q — BRAM'den sonraki soruyu cek 
+3. SHOW_Q — Soruyu VGA display'de goster, 10sn geri sayim baslar 
+4. BUZZ_WAIT — Oyuncu buzzer'i bekleniyor (lockout kontolu aktif) 
+5. ANSWER — Yanit bekleniyor (ev sahibi buton ile dogru/yanlis girer) 
+6. SCORE_UPDATE — Puan hesapla, skor guncelle, LED yak/soendur 
+7. NEXT — Sonraki soru mu, oyun bitti mi? Karar ver 
+8. GAME_OVER — Son skorlari goster, kazanani ilan et 
+ 
+Zaman Bonusu Tablosu 
+0 — 3 saniye:  +100 puan (Hiz bonusu)     Yanlis: -25 puan + Lockout 
+3 — 6 saniye:  +75  puan                  Lockout: O oyuncu o soruda bir daha buzz yapamaz 
+6 — 10 saniye: +50  puan                  Sure dolarsa: 0 puan, sonraki soruya gec 
+ 
+  QuizBuzz Pro+   |   Advanced Digital Design — Donem Sonu Projesi 
+Sayfa 4 / 12          KV260 + Vivado + SystemVerilog 
+3. Modul Detaylari 
+ 
+3.1  K1 — Buton Arayuzu (btn_interface.sv) 
+ 
+Dort oyuncunun arcade butonlarindan gelen sinyalleri islenir. FPGA clock'u cok hizli oldugu icin 
+mekanik butonlardaki titresim (bounce) hatalara yol acar; debounce devresi bu problemi cozer. 
+ 
+Yazilacak alt moduller 
+• debounce.sv — Her buton icin 20ms gecikme filtresi (shift register tabanli) 
+• synchronizer.sv — Asenkron buton sinyalini FPGA clock'una senkronize eder (2-FF 
+yontemi) 
+• priority_encoder.sv — Dort sinyal arasinda hangisinin once geldigi belirlenir 
+• lockout_reg.sv — Yanlis yapan oyuncunun bitini 0'lar, soru degisince tekrar 1'ler 
+ 
+Kritik tasarim notu 
+Priority encoder dogrulugu cok onemli: iki oyuncu ayni clock cycle'inda basarsa dusuk numarali 
+oyuncu oncelikli kabul edilir (deterministik davranis). Bu FPGA'nin nanosaniye hassasiyetindeki 
+avantajinin sergilendigi nokta. 
+ 
+// Port tanimi — diger modüllerle arayuz anlasması 
+module btn_interface ( 
+    input  logic        clk, rst, 
+    input  logic [3:0]  btn_raw,       // Fiziksel butonlar 
+    input  logic [3:0]  lockout_mask,  // game_fsm'den 
+    input  logic        quiz_active,   // Soru ekranda mi? 
+    output logic [3:0]  btn_pressed,   // Temizlenmis tek-darbe 
+    output logic [1:0]  winner_id,     // 0-3 kim kazandi 
+    output logic        buzz_valid     // Gecerli bir basma var mi 
+); 
+ 
+3.2  K2 — Oyun FSM ve Puanlama (game_fsm.sv) 
+ 
+Oyunun tum akisini yoneten ana durum makinesi. Skor hesaplama, timer yonetimi ve diger 
+modullerle sinyal koordinasyonu bu modülde yapilir. 
+ 
+Yazilacak alt moduller 
+• game_fsm.sv — 8 durumlu ana state machine (always_ff + always_comb) 
+• countdown_timer.sv — 10 saniye geri sayim, 1Hz ve 100Hz cikislari 
+• score_calc.sv — Kalan sureye gore bonus hesapla, toplam puana ekle 
+• score_bank.sv — 4 oyuncunun skorunu tutan 4x16-bit register 
+ 
+Tasarim ipucu QuizBuzz Pro+   |   Advanced Digital Design — Donem Sonu Projesi 
+Sayfa 5 / 12          KV260 + Vivado + SystemVerilog 
+State machine'i once kagida cizin, sonra SystemVerilog'a aktarin. Her gecis icin: hangi sinyal 
+tetikliyor, hangi cikis sinyalleri aktif oluyor. game_fsm diger tum modüllerle haberlesir — port listesi 
+ekip tarafindan Hafta 1'de kararlestirilmalidir. 
+ 
+3.3  K3 — VGA Kontrolcusu ve Sprite Engine (vga_ctrl.sv) 
+ 
+Bu modül projenin en zorlu kismidir 
+VGA display ile haberlesebilmek icin kesin zamanlama uretmek gerekir. 
+640x480 @ 60Hz icin toplam 800x525 piksel dongusu (blanking bölgeleri dahil). 
+Pixel clock: 25.175 MHz — KV260 MMCM/PLL ile uretilir. 
+Hsync ve Vsync sinyallerinin zamani bir piksel bile kayarsa ekran siyah gorunur. 
+ 
+VGA Zamanlama (640x480 @ 60Hz) 
+ 
+Bolge Yatay (piksel) Dikey (satir) Aciklama 
+Goruntu alani 640 480 Gercek icerik 
+Front porch 16 10 Blanking baslangici 
+Sync darbesi 96 2 Senkronizasyon 
+Back porch 48 33 Blanking sonu 
+TOPLAM 800 525  
+ 
+Ekran duzeni 
+• Ust %60 — Soru metni alani (font ROM'dan karakter render) 
+• Sag ust kose — Geri sayim sayaci (buyuk rakamlar, kirmizi renk) 
+• Alt sol — P1 ve P2 skor kutulari (renk kodlu: mavi, yesil) 
+• Alt sag — P3 ve P4 skor kutulari (renk kodlu: sari, kirmizi) 
+• Buzz yapan oyuncunun kutusu parlak renge donerrek flash yapar 
+ 
+3.4  K4 — Font ROM ve UART Soru Yukleyici (font_uart.sv) 
+ 
+Bu modul iki ayri islevi birlestirmektedir: VGA display icin karakter render ve PC'den soru bankasi 
+yukleme. 
+ 
+8x8 Piksel Font ROM 
+96 ASCII karakterinin her biri 8 satir x 8 bit = 64 bit ile temsil edilir. Toplam ROM boyutu 96 x 8 = 768 
+byte, FPGA BRAM'ine kolayca sigmaktadir. Ornek: 
+ 
+// 'A' harfi — ASCII 65 
+8'b00011000,  //    ##    
+8'b00100100,  //   #  #   
+8'b01000010,  //  #    #  QuizBuzz Pro+   |   Advanced Digital Design — Donem Sonu Projesi 
+Sayfa 6 / 12          KV260 + Vivado + SystemVerilog 
+8'b01111110,  //  ######  
+8'b01000010,  //  #    #  
+8'b01000010,  //  #    #  
+8'b00000000   //          
+ 
+VGA controller'dan gelen piksel koordinati (x, y) -> hangi karakter -> hangi satir -> hangi bit pikseli 
+ateleseyecek? Bu hesaplama kombinasyonel mantikla yapilir. 
+ 
+UART Soru Yukleyici 
+115200 baud, 8N1 formatinda UART RX alicisi. PC'deki Python scripti sorulari gonderir, FPGA 
+BRAM'ine yazar. Soru formati: 
+ 
+Q:Turkiye'nin baskenti neresidir? 
+A:Ankara 
+C:0 
+--- 
+ 
+50 soru yaklasik 8KB yer kaplar. KV260'in bolca BRAM kapasitesi vardir. Yükleme tamamlaninca 
+FPGA bir 'READY' sinyali uretir ve oyun baslanabilir duruma gecer. 
+ 
+3.5  K5 — Ses Sentezi ve Top-Level Entegrasyon 
+ 
+PWM Ses Sentezleyici 
+Her game event icin farkli nota sekansı uretilir. Frekans degerleri ROM'da saklanir, PWM duty cycle 
+clock bolucuyle ayarlanir: 
+ 
+Event Nota Sekansı Etki 
+Dogru cevap C5 -> E5 -> G5 (artan) Mutlu arpej sesi 
+Yanlis cevap G4 -> D4 (inen) Klasik 'bonk' sesi 
+Sure bitti A4 x3 (kisa bip) Uyari sesi 
+Oyun bitti Fanfare sekansı (8 nota) Kazanan ilan 
+Buzz gecerli Tek yuksek tik Kim basti onaylama 
+ 
+Top-Level Sorumluluklar 
+• quizbuzz_top.sv — Tum modulleri instantiate eder, portlari baglar 
+• tb_quizbuzz.sv — Tam sistem testbenchi (oyun senaryolarini simule eder) 
+• kv260.xdc — FPGA pin atamalari (buton, LED, VGA, UART pinleri) 
+• send_questions.py — PC tarafinda Python soru gonderme scripti 
+ 
+  QuizBuzz Pro+   |   Advanced Digital Design — Donem Sonu Projesi 
+Sayfa 7 / 12          KV260 + Vivado + SystemVerilog 
+4. Ekip Gorev Dagilimi 
+ 
+Kisi Modül Ana Gorevler Bagimlilık Zorluk 
+K1 btn_interface Debounce, sync, priority 
+enc, lockout 
+K2'den lockout, K2'ye 
+winner_id Kolay 
+K2 game_fsm FSM, timer, skor, bonus 
+hesaplama 
+K1'den buzz, K3-K4'e 
+kontrol Orta 
+K3 vga_ctrl VGA timing, sprite, ekran 
+duzeni 
+K4'ten font data, 
+K2'den oyun durumu En Zor 
+K4 font_uart Font ROM, UART RX, 
+BRAM yazici K3'e font ROM cikisi Orta 
+K5 sound_top PWM ses, top-level, 
+testbench, XDC 
+Tum modulleri 
+birlestirir Kolay-Orta 
+ 
+Hafta 1 Onceligi: Port Anlasması 
+Her modülün port listesi (giris/cikis sinyalleri, bit genislikleri) Hafta 1 basinda ekipce 
+kararlestirilmali. 
+Ornek: game_fsm kac bitlik skor cikisi uretecek? vga_ctrl'e kac bitlik RGB gidecek? 
+Port listesi belirlenmeden modüller paralel gelistirilemez. 
+Önerimiz: Hafta 1'in ilk 2 gununde tum ekip bir araya gelsin, bir A4 kagidina tum arayuzleri 
+cizin. 
+ 
+  QuizBuzz Pro+   |   Advanced Digital Design — Donem Sonu Projesi 
+Sayfa 8 / 12          KV260 + Vivado + SystemVerilog 
+5. 4 Haftalik Proje Takvimi 
+ 
+Hafta 1 — Bireysel Modul Gelistirme 
+ 
+Kisi Hafta 1 Gorevi 
+K1 Debounce + priority encoder yaz ve simule et. Port listesine katki sagla. 
+K2 Kagida FSM durum diyagrami ciz. Basit sayac timer yaz. Skor register testi. 
+K3 VGA timing modulu yaz. Hedef: Siyah ekran + dogru hsync/vsync simuelasyonu.  
+K4 UART RX yaz ve PC'den veri alma testini yap. Font ROM icin ilk 10 karakter.  
+K5 PWM tek nota cikisi. Top-level iskelet olustur. Vivado projesini kur. 
+ 
+Hafta 1 Hedefi: Her modul kendi testbenchi ile simuelasyonda dogrulanmis olmali. 
+ 
+Hafta 2 — Display + Ilk Entegrasyon 
+ 
+• K3: Ekranda statik metin ve renkli dikdortgen kutular render ediliyor 
+• K4: Font ROM tamamlandi, karakter koordinati → piksel degeri calisiyor 
+• K2: FSM + buton entegrasyonu, timer calisiyor 
+• K5: Top-level'da K1 + K2 birlestirildi, testbench ile test edildi 
+ 
+Hafta 2 Hedefi: Monitorde 'QUIZBUZZ READY' yazisi gozukuyor, butonlara basilinca LED tepkisi 
+var. 
+ 
+Hafta 3 — Tam Oyun Akisi 
+ 
+• Tam oyun dongusu: IDLE → SHOW_Q → BUZZ → ANSWER → SCORE → NEXT 
+calisiyor 
+• UART'tan soru yukleme ile gercek sorular display'de gorunuyor 
+• Ses efektleri entegre edildi (dogru/yanlis/bitti sesleri) 
+• Lockout ve zaman bonusu mekanizmalari test edildi 
+• 4 oyuncuyla ilk gercek oyun oynandi 
+ 
+Hafta 3 Hedefi: 4 kisi eksiksiz bir oyun oynayabiliyor, skorlar ekranda dogru gozukuyor. 
+ 
+Hafta 4 — Cila ve Demo Hazirligi 
+ 
+• Gorsel iyilestirmeler: renk paleti, font boyutu, ekran duzeni 
+• Synthesis ve Implementation raporlari incelendi, timing sorunlari giderildi QuizBuzz Pro+   |   Advanced Digital Design — Donem Sonu Projesi 
+Sayfa 9 / 12          KV260 + Vivado + SystemVerilog 
+• Demo icin 50 soruluk soru bankasi hazırlandi (farkli kategoriler) 
+• FPGA'ya yukleme, KV260 uzerinde calis test edildi 
+• Sunum ve teknik rapor hazırlandi 
+ 
+Hafta 4 Hedefi: Demo'da siniftaki seyircilerle canlı oyun oynandi, hicbir sorun cikmadi. 
+ 
+  QuizBuzz Pro+   |   Advanced Digital Design — Donem Sonu Projesi 
+Sayfa 10 / 12          KV260 + Vivado + SystemVerilog 
+6. Bileskenler ve Maliyet 
+ 
+Bilesenler Miktar Tahmini Fiyat Nereden 
+Arcade buton (buyuk, renkli, 30mm) 4 adet ~120 TL Robotistan 
+Renkli LED (kirmizi, mavi, yesil, sari) 4 adet + direnc ~20 TL Direnc.net 
+Pasif buzzer veya kucuk hoparlor 1 adet ~30 TL Direnc.net 
+DisplayPort → HDMI adaptoru + 
+kablo 1 adet ~100 TL Teknosa / 
+Amazon 
+USB-UART adaptoru (soru yukleme) 1 adet ~50 TL Robotistan 
+Breadboard + jumper kablo seti 1 set ~40 TL Direnc.net 
+Vivado ML Webpack + Python — Ucretsiz AMD / python.org 
+AMD Kria KV260 (borclu alinacak) — — Lab 
+TOPLAM  ~360 TL  
+ 
+Not: Arcade Buton Tercihinin Nedeni 
+30mm arcade butonlar normal anlık butona kıyasla cok daha buyuk ve renklidir. 
+Demo sirasinda gorselligi arttirir: seyirciler butonlara basmak icin sirada bekler. 
+Fiyat farki kucuk (~100 TL) ama demo etkisi cok buyuktur. 
+Alternatif: KV260 uzerindeki mevcut pushbutton'lar kullanilabilir (ek maliyet sifir). 
+ 
+  QuizBuzz Pro+   |   Advanced Digital Design — Donem Sonu Projesi 
+Sayfa 11 / 12          KV260 + Vivado + SystemVerilog 
+7. Teknik Referans 
+ 
+7.1 Kullanilacak Vivado Ozellikleri 
+ 
+• MMCM (Mixed-Mode Clock Manager) — 25.175 MHz pixel clock uretimi 
+• BRAM (Block RAM) — Soru bankasi ve font ROM depolamasi 
+• ILA (Integrated Logic Analyzer) — FPGA uzerinde sinyal debug 
+• Timing Constraint Wizard — Setup/hold zamanlamasi dogrulama 
+ 
+7.2 Onerilen Git Is Akisi 
+ 
+• main branch — Sadece test edilmis, calisan kod 
+• feature/k1-btn, feature/k2-fsm, ... — Her kisi kendi branch'inde calisir 
+• Haftalik merge toplantisi: Pazar aksami, herkes kendi branch'ini main'e merge eder 
+• Top-level (K5) her modülun merge edilmesini bekler 
+ 
+7.3 Simuelasyon Stratejisi 
+ 
+Her modul icin iki asamali test: 
+ 
+9. Birim Testi — Sadece o modul, kendi testbenchi, edge case'ler kontrol edilir 
+10. Entegrasyon Testi — top-level testbench, tam oyun senaryosu simule edilir 
+ 
+VGA zamanlama testi icin Vivado waveform viewer yeterlidir; piksel cikisini gormek icin 
+Modelsim/QuestaSim veya acik kaynakli Verilator kullanilabilir. 
+ 
+7.4 Referans Kaynaklar 
+ 
+• VGA Timing: tinyvga.com — Tum standart VGA cozunurluklerinin parametre tablosu 
+• UART: nandland.com/vhdl/modules/module-uart.html — Referans implementasyon 
+• SystemVerilog: Patterson & Hennessy 'Digital Design and Computer Architecture' 
+• KV260 Pin Mapi: AMD/Xilinx resmi KV260 Starter Kit kullanici kilavuzu 
+• Font ROM: github.com/dhepper/font8x8 — Ucretsiz 8x8 piksel ASCII font 
+ 
+  QuizBuzz Pro+   |   Advanced Digital Design — Donem Sonu Projesi 
+Sayfa 12 / 12          KV260 + Vivado + SystemVerilog 
+8. Ozgunluk Beyani ve Referanslar 
+ 
+Bu proje, benzer akademik calismalarin referans alinarak orijinal olarak tasarlanmistir. Asagida 
+kullanilan veya ilham alinan acik kaynaklar ve genel yayin kaynaklar listelenmistir: 
+ 
+Ilham Alinan Sistemler 
+• Kahoot! (kahoot.com) — Sinif ici bilgi yarismasi konsepti (uygulama: yazilim tabanli, bizim 
+projemiz: tamamen donanim HDL) 
+• Buzz! The Quiz Game (Sony, 2005) — Dedike buzz controller konsepti 
+ 
+Kullanilacak Acik Kaynak Bileskenler 
+• Font8x8 (Daniel Hepper, MIT Lisansi) — 8x8 piksel ASCII bitmap font veritabani, 
+github.com/dhepper/font8x8 
+• VGA parametre tablolari — tinyvga.com (kamu malı bilgi) 
+ 
+Ozgunluk Farklilastirmasi 
+Mevcut acik kaynak quiz/buzzer FPGA projeleri ya cok basit (sadece LED, display yok) ya da cok 
+karmasik (tam isletim sistemi) yapidadir. Bu proje: 
+ 
+• VGA display + font ROM + UART soru yukleme + cok kanalli ses + zaman bonuslu 
+puanlama kombinasyonunu tek bir donanim sisteminde birlestirir 
+• Tum mantik pure HDL ile yazilir; yazilim katmani (ARM PS) kullanilmaz 
+• 5 kisi icin dengeli ve bagimsiz modul yapisi ile ozgun bir ekip calismasi ortami olusturur 
+ 
+Bu dokuman, proje arkadas gruplarının proje fikrini degerlendirebilmesi icin hazirlanmistir. Sorular ve oneriler 
+icin lutfen ekip ile iletisime gecin. 
